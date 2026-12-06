@@ -31,8 +31,43 @@
     };
   };
 
+  # CJK fonts, Emoji, Terminal Nerd Font
+  fonts = {
+    packages = with pkgs; [
+      noto-fonts
+      noto-fonts-cjk-sans
+      noto-fonts-cjk-serif
+      noto-fonts-color-emoji
+      noto-fonts,jetbrains-mono
+    ];
+    fontconfig = {
+      enable = true;
+      defaultFonts = {
+        sansSerif = [ "Noto Sans CJK SC" "Noto Sans" ];
+	serif = [ "Noto Serif CJK SC" "Noto Serif" ];
+        monospace = [ "JetbrainsMono Nerd Font" "Noto Sans Mono CJK SC" ];
+	emoji = [ "Noto Color Emoji" ];
+      };
+    };
+  };
+
+  # NOTE: fcitx5 IM
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5 = {
+      waylandFrontend = true;
+      addons = with pkgs; [
+        fcitx5-gtk
+	fcitx5-chinese-addons
+      ];
+    };
+  };
+
+  # By default, ask Electron/Chrome use Wayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   environment.systemPackages = with pkgs; [
-    foot
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }
