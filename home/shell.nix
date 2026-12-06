@@ -1,9 +1,10 @@
 # NOTE: Setup ZSH + Starship + Yazi + Direnv
 
-{ ... }: {
+{ pkgs, ... }: {
   programs.zsh = {
     enable = true;
     enableCompletion = true;
+    defaultKeymap = "emacs";
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
@@ -23,6 +24,15 @@
     enableZshIntegration = true;
 
     settings = {
+      format = "$all\\[$username@$hostname\\] $character";
+      username = {
+        show_always = true;
+        format = "[$user]($style)";
+      };
+      hostname = {
+        ssh_only = false;
+        format = "[komeiji]($style)";
+      };
       character = {
         success_symbol = "[\\$](bold green)";
         error_symbol = "[\\$](bold red)";
@@ -36,4 +46,13 @@
     enableZshIntegration = true;
     nix-direnv.enable = true;
   };
+
+  xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
+    [filechooser]
+    cmd=${pkgs.xdg-desktop-portal-termfilechooser}/share/xdg-desktop-portal-termfilechooser/yazi-wrapper.sh
+    default_dir=$HOME
+    env=TERMCMD=foot --app-id=termfilechooser -T FileChooser
+    open_mode=suggested
+    save_mode=last
+  '';
 }
