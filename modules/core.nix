@@ -1,0 +1,37 @@
+{ pkgs, ... }: {
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+  };	
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
+  };
+
+  nixpkgs.config.allowUnfree = true;
+
+  # NOTE: make 3rd-party binary linking out-of-box
+  programs.nix-ld.enable = true;
+
+  # NOTE: enable ZSH at system level
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
+
+  # Map Capslock
+  services.keyd = {
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main.capslock = "overload(control, esc)";
+    };
+  };
+
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+    curl
+    wget
+  ];
+}

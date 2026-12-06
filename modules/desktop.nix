@@ -34,6 +34,7 @@
   # CJK fonts, Emoji, Terminal Nerd Font
   fonts = {
     packages = with pkgs; [
+      fixedsys-excelsior
       ultimate-oldschool-pc-font-pack
       lxgw-wenkai
       lxgw-wenkai-screen
