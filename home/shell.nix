@@ -8,14 +8,31 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
+    oh-my-zsh = {
+      enable = true;
+      plugins = [ "git" ];
+      theme = "";
+    };
+
     # NOTE: shortkeys for daily maintenance
     shellAliases = {
       nrs = "sudo nixos-rebuild switch --flake ~/nixos-configuration#nixos";
       nrt = "sudo nixos-rebuild test --flake ~/nixos-configuration#nixos";
       nfu = "nix flake update --flake ~/nixos-configuration";
       ngc = "sudo nix-collect-garbage --delete-older-than 7d";
-      ll = "ls -la";
     };
+  };
+
+  programs.eza = {
+    enable = true;
+    enableZshIntegration = true;
+    icons = "auto";
+    git = true;
+  };
+
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
   };
 
   # Cross-shell prompt, starship

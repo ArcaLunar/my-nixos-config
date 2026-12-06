@@ -6,6 +6,7 @@
     ./yazi.nix
     ./ai.nix
     ./noctalia.nix
+    ./git.nix
   ];
 
   home.username = "koishi";
