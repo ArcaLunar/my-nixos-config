@@ -10,7 +10,7 @@
       };
       cursor = {
         style = "underline";
-	blink = "yes";
+        blink = "yes";
       };
     };
   };

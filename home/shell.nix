@@ -30,13 +30,6 @@
     };
   };
 
-  # Terminal file manager, yazi
-  programs.yazi = {
-    enable = true;
-    enableZshIntegration = true;
-    shellWrapperName = "y";
-  };
-
   # Project-wise development environment loading
   programs.direnv = {
     enable = true;
@@ -44,4 +37,3 @@
     nix-direnv.enable = true;
   };
 }
-

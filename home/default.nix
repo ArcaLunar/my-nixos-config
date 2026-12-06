@@ -3,6 +3,7 @@
     ./shell.nix
     ./terminal.nix
     ./neovim.nix
+    ./yazi.nix
   ];
 
   home.username = "koishi";
