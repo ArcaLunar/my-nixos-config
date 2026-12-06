@@ -15,12 +15,12 @@
     settings = {
       plugin.prepend_fetchers = [
         {
-          id = "git";
+          group = "git";
           url = "*";
           run = "git";
         }
         {
-          id = "git";
+          group = "git";
           url = "*/";
           run = "git";
         }
@@ -29,10 +29,12 @@
 
     initLua = ''
       require("full-border"):setup {
-        type = ui.Border.ROUNDED,
+        set = "rounded",
       }
 
-      require("git").setup()
+      require("git"):setup {
+        order = 1500,
+      }
     '';
   };
 }
