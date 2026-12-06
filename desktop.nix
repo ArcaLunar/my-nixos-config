@@ -34,6 +34,7 @@
   # CJK fonts, Emoji, Terminal Nerd Font
   fonts = {
     packages = with pkgs; [
+      ultimate-oldschool-pc-font-pack
       lxgw-wenkai
       lxgw-wenkai-screen
       noto-fonts
@@ -44,10 +45,12 @@
     ];
     fontconfig = {
       enable = true;
+      allowBitmaps = true;
+      useEmbeddedBitmaps = true;
       defaultFonts = {
-        sansSerif = [ "Noto Sans CJK SC" "Noto Sans" ];
-	serif = [ "Noto Serif CJK SC" "Noto Serif" ];
-        monospace = [ "JetbrainsMono Nerd Font" "Noto Sans Mono CJK SC" ];
+        sansSerif = [ "LXGW Wenkai" "Noto Sans CJK SC" "Noto Sans" ];
+	serif = [ "LXGW Wenkai" "Noto Serif CJK SC" "Noto Serif" ];
+        monospace = [ "JetbrainsMono Nerd Font" "LXGW Wenkai Mono" "Noto Sans Mono CJK SC" ];
 	emoji = [ "Noto Color Emoji" ];
       };
     };
@@ -82,8 +85,9 @@
       default = {
         ids = [ "*" ];
 	settings = {
-	  capslock = "overload(control, esc)";
-	  esc = "capslock";
+	  main = {
+	    capslock = "overload(control, esc)";
+	  };
 	};
       };
     };

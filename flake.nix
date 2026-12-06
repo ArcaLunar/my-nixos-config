@@ -25,8 +25,8 @@
 	./desktop.nix
 
 	home-manager.nixosModules.home-manager {
-	  home-manager.userGlobalPkgs = true;
-	  home-manager.userUserPackages = true;
+	  home-manager.useGlobalPkgs = true;
+	  home-manager.useUserPackages = true;
 	  home-manager.extraSpecialArgs = { inherit inputs; };
 	  home-manager.users.koishi = import ./home.nix;
 	}
