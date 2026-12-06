@@ -34,11 +34,13 @@
   # CJK fonts, Emoji, Terminal Nerd Font
   fonts = {
     packages = with pkgs; [
+      lxgw-wenkai
+      lxgw-wenkai-screen
       noto-fonts
       noto-fonts-cjk-sans
       noto-fonts-cjk-serif
       noto-fonts-color-emoji
-      noto-fonts,jetbrains-mono
+      nerd-fonts.jetbrains-mono
     ];
     fontconfig = {
       enable = true;
@@ -59,7 +61,9 @@
       waylandFrontend = true;
       addons = with pkgs; [
         fcitx5-gtk
-	fcitx5-chinese-addons
+        fcitx5-rime
+	fcitx5-mozc
+	fcitx5-hangul
       ];
     };
   };
@@ -70,4 +74,18 @@
   environment.systemPackages = with pkgs; [
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
+
+  # NOTE: Capslock Behaviour
+  services.keyd = {
+    enable = true;
+    keyboards = {
+      default = {
+        ids = [ "*" ];
+	settings = {
+	  capslock = "overload(control, esc)";
+	  esc = "capslock";
+	};
+      };
+    };
+  };
 }
