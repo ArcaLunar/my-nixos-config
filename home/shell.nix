@@ -21,6 +21,18 @@
       nfu = "nix flake update --flake ~/nixos-configuration";
       ngc = "sudo nix-collect-garbage --delete-older-than 7d";
     };
+
+    # NOTE: ZSH functions
+    initContent = ''
+      nixinit() {
+        if [ -z "$1" ]; then
+          echo "Usage: nixinit <Template>"
+          return 1
+        fi
+
+        nix flake init -t github:the-nix-way/dev-templates#$1 && echo "use flake" > .envrc && direnv allow
+      }
+    '';
   };
 
   programs.eza = {
