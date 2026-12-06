@@ -26,7 +26,7 @@
     settings = {
       default_session = {
         command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
-	user = "greeter";
+        user = "greeter";
       };
     };
   };
@@ -49,10 +49,22 @@
       allowBitmaps = true;
       useEmbeddedBitmaps = true;
       defaultFonts = {
-        sansSerif = [ "LXGW Wenkai" "Noto Sans CJK SC" "Noto Sans" ];
-	serif = [ "LXGW Wenkai" "Noto Serif CJK SC" "Noto Serif" ];
-        monospace = [ "JetbrainsMono Nerd Font" "LXGW Wenkai Mono" "Noto Sans Mono CJK SC" ];
-	emoji = [ "Noto Color Emoji" ];
+        sansSerif = [
+          "LXGW Wenkai"
+          "Noto Sans CJK SC"
+          "Noto Sans"
+        ];
+        serif = [
+          "LXGW Wenkai"
+          "Noto Serif CJK SC"
+          "Noto Serif"
+        ];
+        monospace = [
+          "JetbrainsMono Nerd Font"
+          "LXGW Wenkai Mono"
+          "Noto Sans Mono CJK SC"
+        ];
+        emoji = [ "Noto Color Emoji" ];
       };
     };
   };
@@ -66,8 +78,8 @@
       addons = with pkgs; [
         fcitx5-gtk
         fcitx5-rime
-	fcitx5-mozc
-	fcitx5-hangul
+        fcitx5-mozc
+        fcitx5-hangul
       ];
     };
   };
@@ -85,11 +97,11 @@
     keyboards = {
       default = {
         ids = [ "*" ];
-	settings = {
-	  main = {
-	    capslock = "overload(control, esc)";
-	  };
-	};
+        settings = {
+          main = {
+            capslock = "overload(control, esc)";
+          };
+        };
       };
     };
   };

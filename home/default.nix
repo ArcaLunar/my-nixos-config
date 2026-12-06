@@ -5,6 +5,7 @@
     ./neovim.nix
     ./yazi.nix
     ./ai.nix
+    ./noctalia.nix
   ];
 
   home.username = "koishi";
