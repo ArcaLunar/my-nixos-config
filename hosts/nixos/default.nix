@@ -97,4 +97,14 @@
   #
   # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
   system.stateVersion = "26.11"; # Did you read the comment?
+
+  fileSystems."/home/koishi/Warehouse" = {
+    device = "/dev/disk/by-uuid/64ebf245-7709-44bd-9ece-c446ee75a232";
+    fsType = "btrfs";
+    options = [
+      "compress=zstd"
+      "noatime"
+      "nofail"
+    ];
+  };
 }

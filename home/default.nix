@@ -4,6 +4,7 @@
     ./terminal.nix
     ./neovim.nix
     ./yazi.nix
+    ./ai.nix
   ];
 
   home.username = "koishi";
@@ -17,5 +18,8 @@
     fastfetch
     jq
     unzip
+
+    # Music player
+    tauon
   ];
 }
