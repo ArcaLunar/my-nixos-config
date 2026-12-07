@@ -61,5 +61,11 @@ in
 
     # use xdg-open to open PDFs
     config.commands.open.command = "xdg-open"
+
+    # globally set shorter aliase
+    config.database.format.label_default = (
+      "{unidecode(author[0].last).lower() if 'author' in locals() else unidecode(label).lower()}"
+      "{year if 'year' in locals() else str()}"
+    )
   '';
 }
