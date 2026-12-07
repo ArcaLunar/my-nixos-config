@@ -20,6 +20,7 @@
     fastfetch
     jq
     unzip
+    bat
 
     # Music player
     tauon
