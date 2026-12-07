@@ -10,6 +10,7 @@
     ./sioyek.nix # PDF viewer
     ./cobib.nix # bibliography tracker
     ./cursor-style.nix
+    ./blog.nix # Astro blog
   ];
 
   home.username = "koishi";
