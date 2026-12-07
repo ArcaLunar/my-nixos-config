@@ -45,4 +45,21 @@ let
 in
 {
   home.packages = [ cobib ];
+
+  xdg.configFile."cobib/config.py".text = ''
+    from cobib.config import config
+
+    # Git tracking
+    config.database.git = True
+
+    # Paper PDF save directory
+    config.utils.file_downloader.default_location = "~/Documents/Papers"
+
+    # Markdown for notes, and neovim
+    config.commands.note.default_filetype = "md"
+    config.commands.edit.editor = "nvim"
+
+    # use xdg-open to open PDFs
+    config.commands.open.command = "xdg-open"
+  '';
 }
