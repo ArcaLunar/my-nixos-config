@@ -9,6 +9,7 @@
     ./git.nix
     ./sioyek.nix # PDF viewer
     ./cobib.nix # bibliography tracker
+    ./cursor-style.nix
   ];
 
   home.username = "koishi";
