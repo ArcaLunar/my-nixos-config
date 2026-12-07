@@ -7,6 +7,7 @@
     ./ai.nix
     ./noctalia.nix
     ./git.nix
+    ./sioyek.nix # PDF viewer
   ];
 
   home.username = "koishi";
