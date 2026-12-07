@@ -1,5 +1,22 @@
 {
   "nodes": {
+    "bibtexparser-v2-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791230184,
+        "narHash": "sha256-QkNrxhRsjYzSkyJQ8rGXAZzxqZIrk4tWKWckFVNmPUg=",
+        "owner": "sciunto-org",
+        "repo": "python-bibtexparser",
+        "rev": "af329ca482b29691caff69cb2f8e6099670a105f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "sciunto-org",
+        "ref": "main",
+        "repo": "python-bibtexparser",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -26,6 +43,22 @@
       "original": {
         "owner": "Mic92",
         "repo": "bun2nix",
+        "type": "github"
+      }
+    },
+    "cobib-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793542850,
+        "narHash": "sha256-qzioXjt2Hg98xHqDBOk/k3kP4E7ah4kaJhwq/fHD+ho=",
+        "owner": "mrossinek",
+        "repo": "cobib",
+        "rev": "deff50f7e7bb026eeb9dc30a9fc455aadaf7c40a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mrossinek",
+        "repo": "cobib",
         "type": "github"
       }
     },
@@ -178,6 +211,8 @@
     },
     "root": {
       "inputs": {
+        "bibtexparser-v2-src": "bibtexparser-v2-src",
+        "cobib-src": "cobib-src",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_2",

@@ -8,6 +8,7 @@
     ./noctalia.nix
     ./git.nix
     ./sioyek.nix # PDF viewer
+    ./cobib.nix # bibliography tracker
   ];
 
   home.username = "koishi";

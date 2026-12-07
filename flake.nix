@@ -12,7 +12,18 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # AI coding tools
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # CoBib: Paper manager in TUI
+    cobib-src = {
+      url = "github:mrossinek/cobib";
+      flake = false;
+    };
+    bibtexparser-v2-src = {
+      url = "github:sciunto-org/python-bibtexparser/main";
+      flake = false;
+    };
   };
 
   outputs =
