@@ -11,6 +11,7 @@
     ./cobib.nix # bibliography tracker
     ./cursor-style.nix
     ./blog.nix # Astro blog
+    ./tldr.nix
   ];
 
   home.username = "koishi";
