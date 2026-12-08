@@ -1,5 +1,7 @@
 { pkgs, ... }: {
   imports = [
+    ./apps/chat
+
     ./shell.nix
     ./terminal.nix
     ./neovim.nix

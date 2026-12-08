@@ -44,5 +44,6 @@
     neovim
     curl
     wget
+    xwayland-satellite
   ];
 }
