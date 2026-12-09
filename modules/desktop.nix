@@ -1,6 +1,8 @@
 { inputs, pkgs, ... }: {
   imports = [
     inputs.noctalia.nixosModules.default
+    inputs.umbriel.nixosModules.default
+    inputs.luciole.nixosModules.default
   ];
 
   # Noctalia's Official Cachix Cache
@@ -13,6 +15,13 @@
 
   # Enable NIRI
   programs.niri.enable = true;
+
+  # Umbriel is configured but disabled; niri remains the active session.
+  programs.umbriel.enable = false;
+
+  # Luciole file manager (GVfs provides Trash and remote locations).
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 
   # Enable Noctalia v5 and other services, including WiFi, Bluetooth, Power, PowerMgmt
   programs.noctalia = {

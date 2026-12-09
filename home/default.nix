@@ -8,6 +8,8 @@
     ./yazi.nix
     ./ai.nix
     ./noctalia.nix
+    ./umbriel.nix
+    ./luciole.nix
     ./git.nix
     ./sioyek.nix # PDF viewer
     ./cobib.nix # bibliography tracker
