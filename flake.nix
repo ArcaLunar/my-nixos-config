@@ -43,6 +43,7 @@
           ./hosts/nixos
           ./modules/core.nix
           ./modules/desktop.nix
+          ./modules/gaming.nix
           ./modules/networking.nix
 
           home-manager.nixosModules.home-manager
