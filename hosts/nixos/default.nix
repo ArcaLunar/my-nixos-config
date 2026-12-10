@@ -123,4 +123,7 @@
       "nofail"
     ];
   };
+
+  # OpenTabletDriver
+  hardware.opentabletdriver.enable = true;
 }
