@@ -26,8 +26,10 @@
   # NOTE: make 3rd-party binary linking out-of-box
   programs.nix-ld.enable = true;
 
-  # NOTE: enable ZSH at system level
+  # NOTE: enable ZSH at system level and keep it as the default shell;
+  # bash is also enabled (NixOS default) as a fallback shell
   programs.zsh.enable = true;
+  programs.bash.enable = true;
   users.defaultUserShell = pkgs.zsh;
 
   # Map Capslock

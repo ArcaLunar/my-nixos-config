@@ -1,6 +1,28 @@
-# NOTE: Setup ZSH + Starship + Yazi + Direnv
+# NOTE: Setup ZSH (default) + Bash + Starship + Yazi + Direnv
 
-{ pkgs, ... }: {
+{ pkgs, ... }:
+let
+  # NOTE: shortkeys for daily maintenance, shared by zsh and bash
+  shellAliases = {
+    nrs = "sudo nixos-rebuild switch --flake ~/nixos-configuration#nixos";
+    nrt = "sudo nixos-rebuild test --flake ~/nixos-configuration#nixos";
+    nfu = "nix flake update --flake ~/nixos-configuration";
+    ngc = "sudo nix-collect-garbage --delete-older-than 7d";
+  };
+
+  # NOTE: shell functions, shared by zsh and bash
+  shellFunctions = ''
+    nixinit() {
+      if [ -z "$1" ]; then
+        echo "Usage: nixinit <Template>"
+        return 1
+      fi
+
+      nix flake init -t github:the-nix-way/dev-templates#$1 && echo "use flake" > .envrc && direnv allow
+    }
+  '';
+in
+{
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -14,30 +36,23 @@
       theme = "";
     };
 
-    # NOTE: shortkeys for daily maintenance
-    shellAliases = {
-      nrs = "sudo nixos-rebuild switch --flake ~/nixos-configuration#nixos";
-      nrt = "sudo nixos-rebuild test --flake ~/nixos-configuration#nixos";
-      nfu = "nix flake update --flake ~/nixos-configuration";
-      ngc = "sudo nix-collect-garbage --delete-older-than 7d";
-    };
+    inherit shellAliases;
+    initContent = shellFunctions;
+  };
 
-    # NOTE: ZSH functions
-    initContent = ''
-      nixinit() {
-        if [ -z "$1" ]; then
-          echo "Usage: nixinit <Template>"
-          return 1
-        fi
+  # NOTE: bash support (zsh remains the default user shell)
+  programs.bash = {
+    enable = true;
+    enableCompletion = true;
 
-        nix flake init -t github:the-nix-way/dev-templates#$1 && echo "use flake" > .envrc && direnv allow
-      }
-    '';
+    inherit shellAliases;
+    bashrcExtra = shellFunctions;
   };
 
   programs.eza = {
     enable = true;
     enableZshIntegration = true;
+    enableBashIntegration = true;
     icons = "auto";
     git = true;
   };
@@ -45,12 +60,14 @@
   programs.zoxide = {
     enable = true;
     enableZshIntegration = true;
+    enableBashIntegration = true;
   };
 
   # Cross-shell prompt, starship
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
+    enableBashIntegration = true;
 
     settings = {
       format = "$all\\[$username@$hostname\\] $character";
@@ -73,6 +90,7 @@
   programs.direnv = {
     enable = true;
     enableZshIntegration = true;
+    enableBashIntegration = true;
     nix-direnv.enable = true;
   };
 
