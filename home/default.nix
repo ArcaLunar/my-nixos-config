@@ -33,5 +33,8 @@
 
     # Music player
     tauon
+
+    # pdftotext
+    poppler-utils
   ];
 }
