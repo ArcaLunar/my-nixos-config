@@ -1,0 +1,76 @@
+{
+  pkgs,
+  ...
+}:
+
+let
+  caesium = pkgs.callPackage ./caesium.nix { };
+  anthrosevka-mono = pkgs.callPackage ./anthrosevka.nix { };
+  operator-mono = pkgs.callPackage ./operator-mono.nix { };
+  md-io = pkgs.callPackage ./md-io.nix { };
+
+  lxgw-wenkai-gb = pkgs.callPackage ./lxgw-wenkai-gb.nix { };
+  iansui = pkgs.callPackage ./iansui.nix { };
+  moon-stars-kai = pkgs.callPackage ./moon-stars-kai.nix { };
+  fusion-kai = pkgs.callPackage ./fusion-kai.nix { };
+  lxgw-zhenkai = pkgs.callPackage ./lxgw-zhenkai.nix { };
+  pengli = pkgs.callPackage ./pengli.nix { };
+  chienchia = pkgs.callPackage ./chienchia.nix { };
+  plan-kai = pkgs.callPackage ./plan-kai.nix { };
+  jyunsaikaai = pkgs.callPackage ./jyunsaikaai.nix { };
+  astalia = pkgs.callPackage ./astalia.nix { };
+  chisuga-shotai = pkgs.callPackage ./chisuga-shotai.nix { };
+
+  chill-kai = pkgs.callPackage ./chill-kai.nix { };
+  chill-movable-type = pkgs.callPackage ./chill-movable-type.nix { };
+  chill-zhuo-kai = pkgs.callPackage ./chill-zhuo-kai.nix { };
+  yozai = pkgs.callPackage ./yozai.nix { };
+in
+{
+  home.packages = with pkgs; [
+    # Migrated from modules/core.nix and modules/desktop.nix
+    corefonts
+    fixedsys-excelsior
+    ultimate-oldschool-pc-font-pack
+    lxgw-wenkai
+    lxgw-wenkai-screen
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    noto-fonts-color-emoji
+    nerd-fonts.jetbrains-mono
+
+    # Available in nixpkgs
+    _0xproto # 0xProto
+    sudo-font
+    cascadia-code
+    fira-code
+    geist-font # Geist Sans + Geist Mono
+    lxgw-wenkai-tc
+
+    # Klee One lineage (packaged in this directory)
+    lxgw-wenkai-gb
+    iansui # 芫荽
+    moon-stars-kai # 月星楷
+    fusion-kai # 缝合楷
+    lxgw-zhenkai # 霞鹜臻楷
+    pengli # 彭蠡文楷
+    chienchia # 蒹葭楷
+    plan-kai # 计划楷
+    jyunsaikaai # 芫茜雅楷
+    astalia
+    chisuga-shotai
+
+    # Similar style, different lineage
+    chill-kai # 寒蝉正楷体
+    chill-movable-type # 寒蝉活字系列
+    chill-zhuo-kai # 寒拙楷
+    yozai # 悠哉字体
+
+    # Locally supplied fonts
+    caesium
+    anthrosevka-mono
+    operator-mono # Operator Mono + Operator SSm, local files
+    md-io # local files
+  ];
+}

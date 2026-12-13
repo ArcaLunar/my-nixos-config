@@ -1,0 +1,144 @@
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-BlackItalic.woff2') format('woff2'),
+        url('MDIO-BlackItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Italic.woff2') format('woff2'),
+        url('MDIO-Italic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Bold.woff2') format('woff2'),
+        url('MDIO-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-BoldItalic.woff2') format('woff2'),
+        url('MDIO-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Light.woff2') format('woff2'),
+        url('MDIO-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Black.woff2') format('woff2'),
+        url('MDIO-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Medium.woff2') format('woff2'),
+        url('MDIO-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-SemiboldItalic.woff2') format('woff2'),
+        url('MDIO-SemiboldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Regular.woff2') format('woff2'),
+        url('MDIO-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Semibold.woff2') format('woff2'),
+        url('MDIO-Semibold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-MediumItalic.woff2') format('woff2'),
+        url('MDIO-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-LightItalic.woff2') format('woff2'),
+        url('MDIO-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO Ultra';
+    src: url('MDIO-Ultra.woff2') format('woff2'),
+        url('MDIO-Ultra.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-ThinItalic.woff2') format('woff2'),
+        url('MDIO-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO Ultra';
+    src: url('MDIO-UltraItalic.woff2') format('woff2'),
+        url('MDIO-UltraItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'MD IO';
+    src: url('MDIO-Thin.woff2') format('woff2'),
+        url('MDIO-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+

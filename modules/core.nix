@@ -48,8 +48,4 @@
     wget
     xwayland-satellite
   ];
-
-  fonts.packages = with pkgs; [
-    corefonts
-  ];
 }

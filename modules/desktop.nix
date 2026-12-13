@@ -40,33 +40,24 @@
     };
   };
 
-  # CJK fonts, Emoji, Terminal Nerd Font
+  # Font aliases; font packages are installed per-user in home/fonts.
   fonts = {
-    packages = with pkgs; [
-      fixedsys-excelsior
-      ultimate-oldschool-pc-font-pack
-      lxgw-wenkai
-      lxgw-wenkai-screen
-      noto-fonts
-      noto-fonts-cjk-sans
-      noto-fonts-cjk-serif
-      noto-fonts-color-emoji
-      nerd-fonts.jetbrains-mono
-    ];
     fontconfig = {
       enable = true;
       allowBitmaps = true;
       useEmbeddedBitmaps = true;
+      # Latin text uses the first font in each list; fontconfig then falls
+      # back per glyph, so CJK characters switch to LXGW Wenkai.
       defaultFonts = {
         sansSerif = [
+          "Noto Sans"
           "LXGW Wenkai"
           "Noto Sans CJK SC"
-          "Noto Sans"
         ];
         serif = [
+          "Noto Serif"
           "LXGW Wenkai"
           "Noto Serif CJK SC"
-          "Noto Serif"
         ];
         monospace = [
           "JetbrainsMono Nerd Font"

@@ -1,6 +1,7 @@
 { pkgs, ... }: {
   imports = [
     ./apps/chat
+    ./fonts
 
     ./shell.nix
     ./terminal.nix
