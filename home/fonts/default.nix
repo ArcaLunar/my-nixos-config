@@ -8,6 +8,7 @@ let
   anthrosevka-mono = pkgs.callPackage ./anthrosevka.nix { };
   operator-mono = pkgs.callPackage ./operator-mono.nix { };
   md-io = pkgs.callPackage ./md-io.nix { };
+  ioskeley-mono = pkgs.callPackage ./ioskeley-mono.nix { };
 
   lxgw-wenkai-gb = pkgs.callPackage ./lxgw-wenkai-gb.nix { };
   iansui = pkgs.callPackage ./iansui.nix { };
@@ -49,6 +50,14 @@ in
     cascadia-code
     fira-code
     geist-font # Geist Sans + Geist Mono
+    lilex # Lilex
+    jetbrains-mono
+    iosevka-bin
+    monaspace
+    commit-mono
+    intel-one-mono
+    hack-font # Hack
+    maple-mono.NF-CN # Maple Mono NF CN (Nerd Font + CJK)
     lxgw-wenkai-tc
 
     # Klee One lineage (packaged in this directory)
@@ -69,6 +78,9 @@ in
     chill-movable-type # 寒蝉活字系列
     chill-zhuo-kai # 寒拙楷
     yozai # 悠哉字体
+
+    # Other fonts packaged in this directory
+    ioskeley-mono
 
     # Locally supplied fonts
     caesium
