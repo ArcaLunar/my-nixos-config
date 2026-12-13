@@ -36,5 +36,8 @@
 
     # pdftotext
     poppler-utils
+
+    # Video/audio processing
+    ffmpeg
   ];
 }
