@@ -17,6 +17,7 @@
     ./cursor-style.nix
     ./blog.nix # Astro blog
     ./tldr.nix
+    ./pandoc.nix # document conversion
   ];
 
   home.username = "koishi";
