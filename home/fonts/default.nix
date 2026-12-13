@@ -28,6 +28,9 @@ let
 in
 {
   home.packages = with pkgs; [
+    # GUI font browser / preview / metadata viewer
+    font-manager
+
     # Migrated from modules/core.nix and modules/desktop.nix
     corefonts
     fixedsys-excelsior
