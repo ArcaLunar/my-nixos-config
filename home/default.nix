@@ -24,6 +24,8 @@
   home.homeDirectory = "/home/koishi";
   home.stateVersion = "26.11";
 
+  xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+
   home.packages = with pkgs; [
     ripgrep
     fd
@@ -35,6 +37,7 @@
 
     # Music player
     tauon
+    playerctl
 
     # pdftotext
     poppler-utils
