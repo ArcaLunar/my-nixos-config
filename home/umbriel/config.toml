@@ -1,0 +1,332 @@
+# Umbriel configuration
+# 由 home/niri/config.kdl 一比一转换而来。
+# 校验：umbriel config validate -c home/umbriel/config.toml
+#
+# 说明：
+# - niri 中被注释掉的配置项（如 numlock、warp-mouse-to-focus、focus-follows-mouse、
+#   xkb 布局示例、mouse/trackpoint 示例、旧版 /-binds 块等）均未启用，这里同样不设置。
+# - Umbriel 与 niri 确实无法直接对应的少数配置项，在对应位置以“无对应项”注释说明。
+
+# ==============================================================================
+# General
+# niri: spawn-at-startup "noctalia"
+# niri: hotkey-overlay {}（启动时显示热键提示）
+[general]
+autostart = ["noctalia"]
+show_cheatsheet = true
+
+# niri: input { keyboard { xkb {} } }（空块 -> 使用系统键盘映射）
+# niri: `numlock` 被注释（未启用）；Umbriel 默认开启，这里显式关闭以保持一致。
+[input.keyboard]
+numlock_toggle = false
+
+# niri: input { touchpad { tap; natural-scroll } }
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+# niri: cursor { xcursor-theme "macOS"; xcursor-size 24 }
+[input.cursor]
+theme = "macOS"
+size = 24
+
+# ==============================================================================
+# Appearance
+# niri: prefer-no-csd
+# niri: 全局 window-rule { geometry-corner-radius 12; clip-to-geometry true }
+#       （Umbriel 无 clip-to-geometry 开关，corner_radius 默认会裁剪窗口）
+# niri: focus-ring { width 4; active-color "#7fc8ff"; inactive-color "#505050" }
+#       （Umbriel 没有独立 focus-ring，用 border 表达；注意 Umbriel 的 border
+#        会对所有窗口绘制，而 niri 的 focus-ring 只绘制活动窗口）
+# niri: border { off ... }
+[appearance]
+prefer_no_csd = true
+corner_radius = 12
+border_width = 4
+outer_border_width = 0
+
+# niri: shadow 块未写 `on`（关闭）。Umbriel 默认开启阴影，显式关闭。
+# 其余数值保留对应关系（spread 5 无对应项；颜色映射到 [colors].shadow）。
+[appearance.shadow]
+enabled = false
+softness = 30
+offset_x = 0
+offset_y = 5
+
+# niri: blur { passes 2; offset 3.0; noise 0.03; saturation 1.0 }
+# niri 的 offset 对应 Umbriel 的 radius。
+# Umbriel 默认 brightness/contrast 为 0.9，niri 无对应调整，这里设为中立值 1.0。
+[appearance.blur]
+passes = 2
+radius = 3
+noise = 0.03
+saturation = 1.0
+brightness = 1.0
+contrast = 1.0
+
+# niri: shadow color "#0007"（阴影已关闭）
+[colors]
+shadow = "#00000077"
+
+# niri: focus-ring active-color / inactive-color
+[colors.border]
+focused = "#7FC8FF"
+unfocused = "#505050"
+
+# ==============================================================================
+# Layout
+# niri: layout { gaps 16; preset-column-widths 0.33333/0.5/0.66667;
+#                default-column-width { proportion 0.5 };
+#                center-focused-column "never"; always-center-single-column }
+# niri: empty-workspace-above-first
+[layout]
+gap = 16
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+default_extent_fraction = 0.5
+center_focused = "never"
+# niri 的 always-center-single-column
+center_underfull_strip = true
+
+[workspaces]
+empty_above = true
+
+# ==============================================================================
+# Outputs
+# niri: output "DP-1" { mode "1920x1080@239.985"; position x=0 y=0 }
+[output.DP-1]
+mode = "1920x1080@239.985"
+position = [0, 0]
+
+# niri: output "eDP-1" { mode "2560x1440@165.003"; transform "normal";
+#                        position x=1920 y=0 }
+# niri 的 scale 示例被注释，未设置。
+[output.eDP-1]
+mode = "2560x1440@165.003"
+transform = "normal"
+position = [1920, 0]
+
+# ==============================================================================
+# Window rules
+# niri: window-rule { background-effect { blur true; xray false } }（匹配所有窗口）
+# niri 的 xray false = 模糊窗口后方的实时内容；对应 Umbriel 的 blur_optimized = false。
+[[window_rule]]
+blur = true
+blur_optimized = false
+
+# niri: window-rule { match app-id="^org\.wezfurlong\.wezterm$"; default-column-width {} }
+# 无对应项：设置了全局 default_extent_fraction 后，Umbriel 的窗口规则无法把单个
+# 应用改回“由客户端决定初始宽度”。
+
+# niri: window-rule { match app-id="firefox$" title="^Picture-in-Picture$";
+#                     open-floating true }
+[[window_rule]]
+match.app_id = "firefox$"
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+# niri: Noctalia 主窗口浮动，固定宽 1080、高 920
+[[window_rule]]
+match.app_id = "dev.noctalia.Noctalia"
+default_floating = true
+default_floating_size_px = { width = 1080, height = 920 }
+
+# niri: termfilechooser 浮动，固定宽 1000、高 700
+[[window_rule]]
+match.app_id = "^termfilechooser$"
+default_floating = true
+default_floating_size_px = { width = 1000, height = 700 }
+
+# ==============================================================================
+# Layer rules
+# niri: layer-rule noctalia 面板/通知/OSD 等 background-effect { xray false }
+# xray false 对应 blur_optimized = false；模糊仍由客户端请求（Noctalia）。
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd)$'
+blur_optimized = false
+
+# niri: layer-rule noctalia-window-switcher background-effect { blur true; xray false }
+[[layer_rule]]
+match.namespace = "noctalia-window-switcher"
+blur = true
+blur_optimized = false
+
+# niri: layer-rule noctalia-backdrop { place-within-backdrop true }
+# 无对应项：Umbriel 没有逐图层的 place-within-backdrop 配置。
+
+# ==============================================================================
+# Misc
+# niri: screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+# 无对应项：Umbriel 没有内置截图保存路径设置；下方截图键位改由 Noctalia IPC 处理，
+# 保存目录/命名请在 Noctalia 设置中配置。
+
+# ==============================================================================
+# Keybinds
+# niri 的绑定基本都有直接对应的 Umbriel action。
+# 下面标注“无对应项”的 niri action 在 Umbriel 中不存在。
+[keybinds]
+# 热键帮助
+"Mod+Shift+Slash" = "cheatsheet-toggle"
+
+# 终端与文件管理器
+"Mod+T" = "spawn footclient"
+"Mod+E" = "spawn footclient yazi"
+
+# 音量与亮度（Noctalia v5 IPC；allow_when_locked 对应 niri allow-when-locked）
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute"        = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+"XF86AudioMicMute"     = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+
+"XF86MonBrightnessUp"   = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# 媒体播放控制
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true }
+"XF86AudioStop" = { action = "spawn playerctl stop", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+
+# 总览与关闭窗口
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+
+# 窗口与列焦点切换
+"Mod+Left"  = "window-focus-left"
+"Mod+Down"  = "window-focus-down"
+"Mod+Up"    = "window-focus-up"
+"Mod+Right" = "window-focus-right"
+"Mod+H"     = "window-focus-left"
+"Mod+J"     = "window-focus-down"
+"Mod+K"     = "window-focus-up"
+"Mod+L"     = "window-focus-right"
+
+# 移动窗口与列
+"Mod+Ctrl+Left"  = "column-move-left"
+"Mod+Ctrl+Down"  = "window-move-down"
+"Mod+Ctrl+Up"    = "window-move-up"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+H"     = "column-move-left"
+"Mod+Ctrl+J"     = "window-move-down"
+"Mod+Ctrl+K"     = "window-move-up"
+"Mod+Ctrl+L"     = "column-move-right"
+
+"Mod+Home"      = "column-focus-first"
+"Mod+End"       = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End"  = "column-move-to-last"
+
+# 多显示器焦点与窗口搬运
+"Mod+Shift+Left"  = "output-focus-left"
+"Mod+Shift+Down"  = "output-focus-down"
+"Mod+Shift+Up"    = "output-focus-up"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+H"     = "output-focus-left"
+"Mod+Shift+J"     = "output-focus-down"
+"Mod+Shift+K"     = "output-focus-up"
+"Mod+Shift+L"     = "output-focus-right"
+
+"Mod+Shift+Ctrl+Left"  = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Down"  = "column-move-to-output-down"
+"Mod+Shift+Ctrl+Up"    = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+H"     = "column-move-to-output-left"
+"Mod+Shift+Ctrl+J"     = "column-move-to-output-down"
+"Mod+Shift+Ctrl+K"     = "column-move-to-output-up"
+"Mod+Shift+Ctrl+L"     = "column-move-to-output-right"
+
+# 工作区切换与搬运（沿用 Arch 习惯：I 向下、U 向上）
+"Ctrl+Down" = "workspace-next"
+"Ctrl+Up"   = "workspace-previous"
+"Mod+I"     = "workspace-next"
+"Mod+U"     = "workspace-previous"
+"Mod+Ctrl+Page_Down" = "column-move-to-workspace-next"
+"Mod+Ctrl+Page_Up"   = "column-move-to-workspace-previous"
+"Mod+Ctrl+I"         = "column-move-to-workspace-next"
+"Mod+Ctrl+U"         = "column-move-to-workspace-previous"
+"Mod+Shift+Page_Down" = "workspace-move-down"
+"Mod+Shift+Page_Up"   = "workspace-move-up"
+"Mod+Shift+I"         = "workspace-move-down"
+"Mod+Shift+U"         = "workspace-move-up"
+
+# 鼠标滚轮导航
+"Mod+WheelDown"      = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp"        = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp"   = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+"Mod+WheelRight"                    = "window-focus-right"
+"Mod+WheelLeft"                     = "window-focus-left"
+"Mod+Ctrl+WheelRight"               = "column-move-right"
+"Mod+Ctrl+WheelLeft"                = "column-move-left"
+"Mod+Shift+WheelDown"               = "window-focus-right"
+"Mod+Shift+WheelUp"                 = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown"          = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp"            = "column-move-left"
+
+# 数字键直达与搬运工作区
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Ctrl+1" = "column-move-to-workspace --index 1"
+"Mod+Ctrl+2" = "column-move-to-workspace --index 2"
+"Mod+Ctrl+3" = "column-move-to-workspace --index 3"
+"Mod+Ctrl+4" = "column-move-to-workspace --index 4"
+"Mod+Ctrl+5" = "column-move-to-workspace --index 5"
+"Mod+Ctrl+6" = "column-move-to-workspace --index 6"
+"Mod+Ctrl+7" = "column-move-to-workspace --index 7"
+"Mod+Ctrl+8" = "column-move-to-workspace --index 8"
+"Mod+Ctrl+9" = "column-move-to-workspace --index 9"
+
+# 列合并 / 拆出、尺寸与布局
+"Mod+BracketLeft"  = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+# niri: expel-window-from-column（把列底部的窗口拆到右侧）。
+# Umbriel 没有“仅拆出底部窗口”的动作，这里用拆出当前窗口到右侧近似。
+"Mod+Period" = "window-consume-or-expel-right"
+
+"Mod+R"            = "window-cycle-primary-extent"
+"Mod+Shift+R"      = "window-cycle-primary-extent-back"
+"Mod+Ctrl+Shift+R" = "window-cycle-secondary-extent"
+# niri: Mod+Ctrl+R -> reset-window-height（Umbriel 无重置窗口高度动作）
+
+"Mod+F"       = "window-toggle-maximize"
+"Mod+Shift+F" = "window-toggle-fullscreen"
+"Mod+M"       = "window-toggle-maximize-to-edges"
+# niri: Mod+Ctrl+F -> expand-column-to-available-width（Umbriel 无对应动作）
+"Mod+C"       = "column-center"
+# niri: Mod+Ctrl+C -> center-visible-columns（Umbriel 无对应动作）
+
+"Mod+Minus"       = "window-modify-primary-extent -0.1"
+"Mod+Equal"       = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+"Mod+V"       = "window-toggle-floating"
+"Mod+Shift+V" = "window-focus-switch-floating"
+"Mod+W"       = "column-toggle-tabbed"
+
+# 截图：niri 内置 screenshot* 动作在 Umbriel 中不存在，改用 Noctalia IPC 实现同等功能
+"Mod+S"      = "spawn noctalia msg screenshot-region"
+"Mod+Ctrl+S" = "spawn noctalia msg screenshot-fullscreen"
+"Mod+Alt+S"  = "spawn noctalia msg screenshot-window"
+
+# 会话与电源控制
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+E"     = "session-quit"
+"Ctrl+Alt+Delete" = "session-quit"
+"Mod+Shift+P"     = "dpms-off"
+
+# Noctalia v5 快捷键
+"Mod+Comma" = "spawn noctalia msg settings-toggle"
+"Mod+D"     = "spawn noctalia msg panel-toggle launcher"
+"Mod+Alt+W" = "spawn noctalia msg panel-toggle wallpaper"
+"Ctrl+Shift+L" = "spawn noctalia msg session lock"
+"Alt+V"     = "spawn noctalia msg panel-toggle clipboard"
+"Mod+N"     = "spawn noctalia msg panel-toggle noctalia/notes:panel"

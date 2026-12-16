@@ -4,21 +4,10 @@
   ];
 
   programs.umbriel = {
-    # Disabled: niri is still the active compositor.
-    enable = false;
+    enable = true;
 
     # Serialized to $XDG_CONFIG_HOME/umbriel/config.toml.
-    # Keybinds are intentionally left at Umbriel's built-in defaults.
-    settings = {
-      general.autostart = [ "noctalia" ];
-
-      appearance.blur = {
-        radius = 3;
-      };
-
-      input.keyboard = {
-        numlock_toggle = true;
-      };
-    };
+    # Raw TOML config replicated 1:1 from home/niri/config.kdl.
+    settings = ./umbriel/config.toml;
   };
 }

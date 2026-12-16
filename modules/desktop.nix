@@ -1,4 +1,4 @@
-{ inputs, pkgs, ... }: {
+{ inputs, config, pkgs, ... }: {
   imports = [
     inputs.noctalia.nixosModules.default
     inputs.umbriel.nixosModules.default
@@ -16,8 +16,8 @@
   # Enable NIRI
   programs.niri.enable = true;
 
-  # Umbriel is configured but disabled; niri remains the active session.
-  programs.umbriel.enable = false;
+  # Umbriel is available as a session alongside niri.
+  programs.umbriel.enable = true;
 
   # Luciole file manager (GVfs provides Trash and remote locations).
   programs.luciole.enable = true;
@@ -32,9 +32,10 @@
   # Greetd Login Manager
   services.greetd = {
     enable = true;
+    useTextGreeter = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
         user = "greeter";
       };
     };
