@@ -28,6 +28,29 @@ let
   yozai = pkgs.callPackage ./yozai.nix { };
 in
 {
+  # Keep in sync with modules/desktop.nix. Steam runs inside a pressure-vessel
+  # container with its own /etc/fonts/fonts.conf, so it only sees user-level
+  # fontconfig config, not the NixOS system defaults. Without these aliases its
+  # CJK fallback picks Maple Mono NF CN instead of LXGW WenKai.
+  fonts.fontconfig.defaultFonts = {
+    sansSerif = [
+      "Source Sans 3"
+      "LXGW Wenkai"
+      "Noto Sans CJK SC"
+    ];
+    serif = [
+      "Source Serif 4"
+      "LXGW Wenkai"
+      "Noto Serif CJK SC"
+    ];
+    monospace = [
+      "JetbrainsMono Nerd Font"
+      "LXGW Wenkai Mono"
+      "Noto Sans Mono CJK SC"
+    ];
+    emoji = [ "Noto Color Emoji" ];
+  };
+
   home.packages = with pkgs; [
     # GUI font browser / preview / metadata viewer
     font-manager
@@ -43,6 +66,8 @@ in
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+    source-sans # Source Sans 3
+    source-serif # Source Serif 4
 
     # Available in nixpkgs
     _0xproto # 0xProto

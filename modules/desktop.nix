@@ -44,6 +44,8 @@
   };
 
   # Font aliases; font packages are installed per-user in home/fonts.
+  # Mirror any changes in home/fonts/default.nix (Steam only sees user-level
+  # fontconfig config inside its pressure-vessel runtime).
   fonts = {
     fontconfig = {
       enable = true;
@@ -53,12 +55,12 @@
       # back per glyph, so CJK characters switch to LXGW Wenkai.
       defaultFonts = {
         sansSerif = [
-          "Noto Sans"
+          "Source Sans 3"
           "LXGW Wenkai"
           "Noto Sans CJK SC"
         ];
         serif = [
-          "Noto Serif"
+          "Source Serif 4"
           "LXGW Wenkai"
           "Noto Serif CJK SC"
         ];
