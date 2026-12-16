@@ -26,6 +26,9 @@
       url = "github:sciunto-org/python-bibtexparser/main";
       flake = false;
     };
+
+    # Nix-Gaming
+    nix-gaming.url = "github:fufexan/nix-gaming";
   };
 
   outputs =
@@ -47,6 +50,9 @@
           ./modules/desktop.nix
           ./modules/gaming.nix
           ./modules/networking.nix
+
+          # NOTE: Low latency audio
+          inputs.nix-gaming.nixosModules.pipewireLowLatency
 
           home-manager.nixosModules.home-manager
           {
