@@ -4,8 +4,8 @@
 let
   # NOTE: shortkeys for daily maintenance, shared by zsh and bash
   shellAliases = {
-    nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#nixos";
-    nrt = "sudo nixos-rebuild test --flake ~/nixos-config#nixos";
+    nrs = "sudo nixos-rebuild switch --flake ~/nixos-config#komeiji";
+    nrt = "sudo nixos-rebuild test --flake ~/nixos-config#komeiji";
     nfu = "nix flake update --flake ~/nixos-config";
     ngc = "sudo nix-collect-garbage --delete-older-than 7d";
   };

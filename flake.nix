@@ -52,6 +52,9 @@
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
+            # Back up existing unmanaged files (e.g. ~/.config/fcitx5) instead
+            # of failing activation when Home Manager starts managing them.
+            home-manager.backupFileExtension = "hm-backup";
             home-manager.extraSpecialArgs = { inherit inputs; };
             home-manager.users.koishi = import ./home;
           }

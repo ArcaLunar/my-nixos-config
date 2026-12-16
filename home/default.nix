@@ -5,6 +5,7 @@
 
     ./shell.nix
     ./terminal.nix
+    ./input-method.nix
     ./neovim.nix
     ./yazi.nix
     ./ai.nix

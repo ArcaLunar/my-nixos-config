@@ -69,20 +69,7 @@
     };
   };
 
-  # NOTE: fcitx5 IM
-  i18n.inputMethod = {
-    enable = true;
-    type = "fcitx5";
-    fcitx5 = {
-      waylandFrontend = true;
-      addons = with pkgs; [
-        fcitx5-gtk
-        fcitx5-rime
-        fcitx5-mozc
-        fcitx5-hangul
-      ];
-    };
-  };
+  # NOTE: fcitx5 IM is configured per-user in home/input-method.nix.
 
   # By default, ask Electron/Chrome use Wayland
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
