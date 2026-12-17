@@ -68,6 +68,7 @@
     isNormalUser = true;
     description = "koishi";
     extraGroups = [
+      "i2c"
       "networkmanager"
       "wheel"
     ];

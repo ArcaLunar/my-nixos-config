@@ -31,6 +31,9 @@
     recommendedServices.enable = true;
   };
 
+  # DDC/CI monitor brightness control (used by Noctalia for external monitors)
+  hardware.i2c.enable = true;
+
   # Greetd Login Manager
   services.greetd = {
     enable = true;
@@ -80,6 +83,7 @@
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   environment.systemPackages = with pkgs; [
+    ddcutil
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 

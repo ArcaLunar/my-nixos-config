@@ -11,6 +11,9 @@
       backdrop = {
         enabled = true;
       };
+      brightness = {
+        enable_ddcutil = true;
+      };
     };
   };
 }
