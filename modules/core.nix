@@ -43,7 +43,6 @@
 
   environment.systemPackages = with pkgs; [
     git
-    neovim
     curl
     wget
     xwayland-satellite

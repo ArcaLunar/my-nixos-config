@@ -1,12 +1,14 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
+    inputs.nixvim.homeModules.nixvim
+
     ./apps/chat
     ./fonts
 
     ./shell.nix
     ./terminal.nix
     ./input-method.nix
-    ./neovim.nix
+    ./neovim
     ./yazi.nix
     ./ai.nix
     ./noctalia.nix
