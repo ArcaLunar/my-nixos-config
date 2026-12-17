@@ -4,7 +4,16 @@
 
     lsp = {
       servers = {
-        nixd = { enable = true; package = null; };
+        nixd = {
+          enable = true;
+          package = null;
+          config.settings.nixd = {
+            formatting.command = [ "nixfmt" ];
+            nixpkgs.expr = "import (builtins.getFlake \"/home/koishi/nixos-config\").inputs.nixpkgs { }";
+            options.nixos.expr =
+              "(builtins.getFlake \"/home/koishi/nixos-config\").nixosConfigurations.komeiji.options";
+          };
+        };
         taplo = { enable = true; package = null; };
         bashls = { enable = true; package = null; };
         clangd = { enable = true; package = null; };

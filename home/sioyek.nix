@@ -4,11 +4,11 @@
 
     config = {
       # enter dark mode on start up, F8 to go back
-      "startup_commands" = [ "toggle_custom_color" ];
-      "custom_background_color" = "0.118 0.118 0.180";
-      "custom_text_color" = "0.804 0.839 0.957";
-      "background_color" = "0.094 0.094 0.145";
-      "dark_mode_contrast" = "0.85";
+      # "startup_commands" = [ "toggle_custom_color" ];
+      # "custom_background_color" = "0.118 0.118 0.180";
+      # "custom_text_color" = "0.804 0.839 0.957";
+      # "background_color" = "0.094 0.094 0.145";
+      # "dark_mode_contrast" = "0.85";
 
       # one window per PDF
       "should_launch_new_window" = "1";
