@@ -14,6 +14,7 @@
     ./luciole.nix
     ./git.nix
     ./sioyek.nix # PDF viewer
+    ./media.nix # mpv + haruna
     ./cobib.nix # bibliography tracker
     ./cursor-style.nix
     ./blog.nix # Astro blog
