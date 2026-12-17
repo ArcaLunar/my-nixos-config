@@ -138,6 +138,10 @@ match.app_id = "^termfilechooser$"
 default_floating = true
 default_floating_size_px = { width = 1000, height = 700 }
 
+[[window_rule]]
+match.app_id = "^tauonmb$"
+default_floating = true
+default_floating_size_px = { width = 1120, height = 600 }
 # ==============================================================================
 # Layer rules
 # niri: layer-rule noctalia 面板/通知/OSD 等 background-effect { xray false }
