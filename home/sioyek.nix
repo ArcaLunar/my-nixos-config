@@ -19,6 +19,7 @@
 
     # Vim keybinds
     bindings = {
+      "close_window" = "q";
       "move_down" = "j";
       "move_up" = "k";
       "move_left" = "h";
