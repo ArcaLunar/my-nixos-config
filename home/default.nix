@@ -19,6 +19,7 @@
     ./media.nix # mpv + haruna
     ./cobib.nix # bibliography tracker
     ./cursor-style.nix
+    ./gaming.nix # Minecraft launcher (SJMCL)
     ./blog.nix # Astro blog
     ./tldr.nix
     ./pandoc.nix # document conversion

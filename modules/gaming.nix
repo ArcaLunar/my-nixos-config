@@ -1,4 +1,10 @@
-{ inputs, pkgs, ... }: {
+{ pkgs, ... }: {
+  # SJMCL is not in nixpkgs yet (pending PR NixOS/nixpkgs#594593),
+  # so package it locally from source.
+  nixpkgs.overlays = [
+    (import ../pkgs/sjmcl/overlay.nix)
+  ];
+
   # Nix-Gaming's Official Cachix Cache
   nix.settings = {
     extra-substituters = [
@@ -8,11 +14,6 @@
       "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
     ];
   };
-
-  environment.systemPackages = with inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}; [
-    osu-stable
-    osu-lazer-bin
-  ];
 
   programs.steam = {
     enable = true;
