@@ -24,4 +24,5 @@
   };
 
   programs.gamemode.enable = true;
+  programs.steam.protontricks.enable = true;
 }
