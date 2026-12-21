@@ -10,15 +10,65 @@
           config.settings.nixd = {
             formatting.command = [ "nixfmt" ];
             nixpkgs.expr = "import (builtins.getFlake \"/home/koishi/nixos-config\").inputs.nixpkgs { }";
-            options.nixos.expr =
-              "(builtins.getFlake \"/home/koishi/nixos-config\").nixosConfigurations.komeiji.options";
+            options.nixos.expr = "(builtins.getFlake \"/home/koishi/nixos-config\").nixosConfigurations.komeiji.options";
           };
         };
-        taplo = { enable = true; package = null; };
-        bashls = { enable = true; package = null; };
-        clangd = { enable = true; package = null; };
-        cmake = { enable = true; package = null; };
-        tinymist = { enable = true; package = null; };
+        taplo = {
+          enable = true;
+          package = null;
+        };
+        bashls = {
+          enable = true;
+          package = null;
+        };
+        clangd = {
+          enable = true;
+          package = null;
+        };
+        gopls = {
+          enable = true;
+          package = null;
+        };
+        basedpyright = {
+          enable = true;
+          package = null;
+        };
+        rust_analyzer = {
+          enable = true;
+          package = null;
+        };
+        zls = {
+          enable = true;
+          package = null;
+        };
+        ts_ls = {
+          enable = true;
+          package = null;
+        };
+        hls = {
+          enable = true;
+          package = null;
+        };
+        fish_lsp = {
+          enable = true;
+          package = null;
+        };
+        ols = {
+          enable = true;
+          package = null;
+        };
+        cmake = {
+          enable = true;
+          package = null;
+        };
+        tinymist = {
+          enable = true;
+          package = null;
+        };
+        stylua = {
+          enable = true;
+          package = null;
+        };
         lua_ls = {
           enable = true;
           package = null;
@@ -27,7 +77,10 @@
               format.enable = false;
               runtime = {
                 version = "LuaJIT";
-                path = [ "lua/?.lua" "lua/?/init.lua" ];
+                path = [
+                  "lua/?.lua"
+                  "lua/?/init.lua"
+                ];
               };
               workspace = {
                 checkThirdParty = false;
@@ -70,7 +123,10 @@
         }
         {
           key = "gra";
-          mode = [ "n" "x" ];
+          mode = [
+            "n"
+            "x"
+          ];
           action = "<cmd>lua vim.lsp.buf.code_action()<cr>";
           options.desc = "LSP: [G]oto Code [A]ction";
         }
@@ -111,7 +167,7 @@
         }
         {
           key = "<leader>th";
-          action.__raw = ''function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })) end'';
+          action.__raw = "function() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 })) end";
           options.desc = "[T]oggle Inlay [H]ints";
         }
       ];
