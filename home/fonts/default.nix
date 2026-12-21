@@ -84,6 +84,7 @@ in
     hack-font # Hack
     maple-mono.NF-CN # Maple Mono NF CN (Nerd Font + CJK)
     lxgw-wenkai-tc
+    lora # Lora
 
     # Klee One lineage (packaged in this directory)
     lxgw-wenkai-gb
