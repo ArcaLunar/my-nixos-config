@@ -66,6 +66,7 @@ in
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
     nerd-fonts.jetbrains-mono
+    nerd-fonts.lilex
     source-sans # Source Sans 3
     source-serif # Source Serif 4
 
