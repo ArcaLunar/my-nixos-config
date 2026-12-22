@@ -1,4 +1,9 @@
-{ inputs, config, pkgs, ... }: {
+{ inputs, config, lib, pkgs, ... }:
+let
+  sessionDir = "/etc/wayland-sessions";
+  sessionNames = lib.concatMap (pkg: pkg.providedSessions) config.services.displayManager.sessionPackages;
+  validSessions = lib.concatMapStringsSep "|" (name: "${sessionDir}/${name}.desktop") sessionNames;
+in {
   imports = [
     inputs.noctalia.nixosModules.default
     inputs.umbriel.nixosModules.default
@@ -34,13 +39,39 @@
   # DDC/CI monitor brightness control (used by Noctalia for external monitors)
   hardware.i2c.enable = true;
 
+  # Expose session desktop entries at a stable path. The store path of
+  # sessionData.desktops changes on rebuilds, which would invalidate
+  # tuigreet's remembered session path.
+  environment.etc = lib.listToAttrs (
+    lib.concatMap (
+      pkg:
+      map (name: {
+        name = "wayland-sessions/${name}.desktop";
+        value.source = "${pkg}/share/wayland-sessions/${name}.desktop";
+      }) pkg.providedSessions
+    ) config.services.displayManager.sessionPackages
+  );
+
   # Greetd Login Manager
+  # tuigreet has no default-session flag and sorts entries by Name, so Niri
+  # would be preselected. Seed the remembered session with Umbriel instead.
   services.greetd = {
     enable = true;
     useTextGreeter = true;
     settings = {
       default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
+        command = "${pkgs.writeShellScriptBin "greetd-tuigreet" ''
+          state=/var/cache/tuigreet/lastsession-path
+          default=${sessionDir}/umbriel.desktop
+          case "$(cat "$state" 2>/dev/null || true)" in
+            ${validSessions})
+              ;;
+            *)
+              printf '%s' "$default" > "$state"
+              ;;
+          esac
+          exec ${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --sessions ${sessionDir}
+        ''}/bin/greetd-tuigreet";
         user = "greeter";
       };
     };
