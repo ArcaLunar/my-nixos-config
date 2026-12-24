@@ -54,6 +54,7 @@
           ./modules/desktop.nix
           ./modules/gaming.nix
           ./modules/networking.nix
+          ./modules/containers.nix
 
           # NOTE: Low latency audio
           inputs.nix-gaming.nixosModules.pipewireLowLatency
