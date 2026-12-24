@@ -23,6 +23,7 @@
     ./blog.nix # Astro blog
     ./tldr.nix
     ./pandoc.nix # document conversion
+    ./office.nix # LibreOffice
   ];
 
   home.username = "koishi";
