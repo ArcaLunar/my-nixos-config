@@ -41,10 +41,19 @@
     };
   };
 
+  # NOTE: disk/PCI diagnostics
+  # lspci: inspect PCIe link speed/width (`lspci -vv`)
+  # smartctl: read S.M.A.R.T. data (`smartctl -a /dev/nvme0`)
   environment.systemPackages = with pkgs; [
     git
     curl
     wget
     xwayland-satellite
+    pciutils
+    smartmontools
   ];
+
+  # NOTE: monitor all S.M.A.R.T. disks in the background;
+  # warnings are broadcast via wall (and mail if a MTA is configured)
+  services.smartd.enable = true;
 }
