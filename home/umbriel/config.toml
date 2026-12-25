@@ -95,7 +95,7 @@ empty_above = true
 # ==============================================================================
 # Outputs
 # niri: output "DP-1" { mode "1920x1080@239.985"; position x=0 y=0 }
-[output.DP-1]
+[output.DP-2]
 mode = "1920x1080@239.985"
 position = [0, 0]
 
